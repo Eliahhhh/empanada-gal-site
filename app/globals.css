@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+:root {
+  --paper: #fbf3e7;
+  --paper-2: #fffdf8;
+  --ink: #2b1f1a;
+  --ink-soft: #5b4b40;
+  --teal: #0e7c86;
+  --teal-deep: #0a5f67;
+  --marigold: #f5a623;
+  --chili: #e2352b;
+  --green: #2f5233;
+  --line: rgba(43, 31, 26, 0.12);
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-teal: var(--teal);
+  --color-teal-deep: var(--teal-deep);
+  --color-marigold: var(--marigold);
+  --color-chili: var(--chili);
+  --color-green: var(--green);
+  --color-line: var(--line);
+  --font-heading: var(--font-fraunces);
+  --font-sans: var(--font-work-sans);
+  --font-mono: var(--font-ibm-plex-mono);
+  --font-display: var(--font-fredoka);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.font-heading {
+  font-variation-settings: "SOFT" 34, "WONK" 1;
+}
+
+/* ── Warm paper texture — faint grain + soft color glow ── */
+.paper-texture {
+  background-image: radial-gradient(
+      ellipse 60% 50% at 12% -12%,
+      rgba(245, 166, 35, 0.14),
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 55% 45% at 105% 18%,
+      rgba(226, 53, 43, 0.07),
+      transparent 55%
+    ),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='1.6' cy='1.6' r='1.6' fill='%232B1F1A' fill-opacity='0.05'/%3E%3C/svg%3E");
+  background-repeat: no-repeat, no-repeat, repeat;
+  background-size:
+    auto,
+    auto,
+    22px 22px;
+}
+
+/* ── Shared button system ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  border-radius: 9999px;
+  padding: 11px 24px;
+  font-size: 14.5px;
+  font-weight: 600;
+  line-height: 1.2;
+  transition:
+    transform 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.22s ease,
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+.btn:hover {
+  transform: translateY(-2px) scale(1.015);
+}
+.btn:active {
+  transform: translateY(0) scale(0.98);
+}
+.btn-chili {
+  background: var(--chili);
+  color: #fff9f2;
+}
+.btn-chili:hover {
+  box-shadow: 0 12px 26px -10px rgba(226, 53, 43, 0.5);
+}
+.btn-teal {
+  background: var(--teal);
+  color: #fff9f2;
+}
+.btn-teal:hover {
+  box-shadow: 0 12px 26px -10px rgba(14, 124, 134, 0.45);
+}
+.btn-marigold {
+  background: var(--marigold);
+  color: var(--ink);
+}
+.btn-marigold:hover {
+  box-shadow: 0 12px 26px -10px rgba(245, 166, 35, 0.5);
+}
+.btn-outline {
+  border: 1.5px solid var(--paper);
+  color: var(--paper);
+  background: transparent;
+}
+.btn-outline:hover {
+  border-color: var(--marigold);
+  color: var(--marigold);
+  box-shadow: 0 12px 24px -12px rgba(0, 0, 0, 0.35);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+/* ── Empanada fold / scallop divider — the signature motif ── */
+.crimp {
+  width: 100%;
+  height: 22px;
+  background-repeat: repeat-x;
+  background-size: 44px 22px;
+  background-position: bottom;
+}
+.crimp-to-cream {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0,0 Q11,22 22,0 T44,0 V22 H0 Z' fill='%23FFFDF8'/%3E%3C/svg%3E");
+}
+.crimp-to-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0,0 Q11,22 22,0 T44,0 V22 H0 Z' fill='%23FBF3E7'/%3E%3C/svg%3E");
+}
+.crimp-to-teal {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0,0 Q11,22 22,0 T44,0 V22 H0 Z' fill='%230E7C86'/%3E%3C/svg%3E");
+}
+.crimp-to-ink {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='22' viewBox='0 0 44 22'%3E%3Cpath d='M0,0 Q11,22 22,0 T44,0 V22 H0 Z' fill='%232B1F1A'/%3E%3C/svg%3E");
+}
+
+/* ── Hero empanada float ── */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0px) rotate(-3deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1deg);
+  }
+}
+.animate-float {
+  animation: float 5s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .animate-float {
+    animation: none;
+  }
+}
