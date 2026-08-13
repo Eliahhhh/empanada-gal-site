@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
-import { ORDER_URL } from "@/app/lib/constants";
+import OrderNowButton from "@/app/components/OrderNowButton";
 
 const NAV_LINKS = [
   { label: "Menu", href: "#menu" },
@@ -38,9 +38,7 @@ export default function Navbar() {
               {link.label}
             </a>
           ))}
-          <a href={ORDER_URL} className="btn btn-chili">
-            Order Now
-          </a>
+          <OrderNowButton className="btn btn-chili" />
         </div>
 
         <button
@@ -70,29 +68,26 @@ export default function Navbar() {
         </button>
       </nav>
 
-      {open && (
-        <div className="border-t border-line bg-paper px-6 pb-6 pt-2 md:hidden">
-          <div className="flex flex-col gap-1">
-            {NAV_LINKS.map((link) => (
-              <a
-                key={link.href}
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="rounded-lg px-2 py-3 text-base font-medium text-ink transition-colors hover:text-chili"
-              >
-                {link.label}
-              </a>
-            ))}
+      <div
+        className={`border-t border-line bg-paper px-6 pb-6 pt-2 md:hidden ${open ? "block" : "hidden"}`}
+      >
+        <div className="flex flex-col gap-1">
+          {NAV_LINKS.map((link) => (
             <a
-              href={ORDER_URL}
+              key={link.href}
+              href={link.href}
               onClick={() => setOpen(false)}
-              className="btn btn-chili mt-2 w-full justify-center"
+              className="rounded-lg px-2 py-3 text-base font-medium text-ink transition-colors hover:text-chili"
             >
-              Order Now
+              {link.label}
             </a>
-          </div>
+          ))}
+          <OrderNowButton
+            className="btn btn-chili mt-2 w-full justify-center"
+            onOpen={() => setOpen(false)}
+          />
         </div>
-      )}
+      </div>
     </header>
   );
 }

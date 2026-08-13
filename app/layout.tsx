@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Fraunces, Work_Sans, IBM_Plex_Mono, Fredoka } from "next/font/google";
+import ChatWidget from "@/app/components/ChatWidget";
 import "./globals.css";
 
 const fraunces = Fraunces({
@@ -43,7 +44,10 @@ export default function RootLayout({
       lang="en"
       className={`${fraunces.variable} ${workSans.variable} ${ibmPlexMono.variable} ${fredoka.variable} antialiased`}
     >
-      <body className="paper-texture bg-paper text-ink font-sans">{children}</body>
+      <body className="paper-texture bg-paper text-ink font-sans">
+        {children}
+        <ChatWidget />
+      </body>
     </html>
   );
 }

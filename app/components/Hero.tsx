@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ORDER_URL } from "@/app/lib/constants";
+import OrderNowButton from "@/app/components/OrderNowButton";
 
 export default function Hero() {
   return (
@@ -31,9 +31,7 @@ export default function Hero() {
               Vancouver&rsquo;s farmers markets.
             </p>
             <div className="mt-8 flex flex-wrap gap-3.5">
-              <a href={ORDER_URL} className="btn btn-chili">
-                Order Now
-              </a>
+              <OrderNowButton className="btn btn-chili" />
               <a href="#findus" className="btn btn-outline">
                 Find Us This Week
               </a>
