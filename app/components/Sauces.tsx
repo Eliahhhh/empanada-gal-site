@@ -5,6 +5,7 @@ const SAUCES = [
       "Sweet, tangy mango blended with just enough heat to keep you dipping.",
     price: "$18.00 / 8oz",
     color: "#F5A623",
+    url: "https://empanadagal.com/product/mango-sauce/",
   },
   {
     name: "Jalapeño Cilantro",
@@ -12,6 +13,7 @@ const SAUCES = [
       "Bright, smooth, and spicy — the one regulars ask us to bottle bigger.",
     price: "$18.00 / 8oz",
     color: "#7FB236",
+    url: "https://empanadagal.com/product/jalapeno-sauce/",
   },
 ];
 
@@ -50,7 +52,17 @@ export default function Sauces() {
                 <p className="mb-2.5 mt-1.5 text-sm leading-[1.5] text-[#DCEFEF]">
                   {sauce.description}
                 </p>
-                <div className="font-mono font-semibold">{sauce.price}</div>
+                <div className="flex items-center gap-3">
+                  <div className="font-mono font-semibold">{sauce.price}</div>
+                  <a
+                    href={sauce.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="btn btn-marigold px-3.5! py-1.5! text-[12px]!"
+                  >
+                    Order →
+                  </a>
+                </div>
               </div>
             </div>
           ))}
